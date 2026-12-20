@@ -19,7 +19,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V="v$(cat instaladores/VERSAO)"
-          gh release view "$V" >/dev/null 2>&1 && { echo "$V já publicada"; exit 0; }
+          if gh release view "$V" >/dev/null 2>&1; then
+            # já existe (por exemplo um rascunho criado à mão): envia os arquivos por cima e publica
+            gh release upload "$V" instaladores/*.exe instaladores/SHA256SUMS.txt --clobber
+            gh release edit "$V" --draft=false --latest --title "AV Manager ${V#v}"
+            exit 0
+          fi
           gh release create "$V" --target "$GITHUB_SHA" instaladores/*.exe instaladores/SHA256SUMS.txt \
             --title "AV Manager ${V#v}" \
             --notes "App do AV Manager para Windows. Baixe o AV-Manager-Setup.exe para Windows 10/11, ou o Clássico para Windows 7, 8 e 8.1. Sem assinatura digital: no aviso do Windows, clique em Mais informações e depois em Executar assim mesmo."
