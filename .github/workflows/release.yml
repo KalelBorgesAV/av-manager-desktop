@@ -1,0 +1,21 @@
+name: Publicar versão
+# Publica uma Release com os instaladores da pasta instaladores/ quando uma tag v* é enviada.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir SHA-256
+        run: cd instaladores && sha256sum -c SHA256SUMS.txt
+      - name: Criar a Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" instaladores/*.exe instaladores/SHA256SUMS.txt \
+            --title "AV Manager ${GITHUB_REF_NAME#v}" \
+            --notes "App do AV Manager para Windows. Baixe o AV-Manager-Setup.exe para Windows 10/11, ou o Clássico para Windows 7, 8 e 8.1. Sem assinatura digital: no aviso do Windows, clique em Mais informações e depois em Executar assim mesmo."

@@ -1,0 +1,3 @@
+4cb01581a605bc5d8b581f171a0ccd3b13650bfbf7d210fef0c591c672f60904  AV-Manager-Classico-32bits-Setup.exe
+2e7ac6bdb646c2c8bea4e76fe798524b5843f1744d117776ff414e0a94085830  AV-Manager-Classico-Setup.exe
+42a900c73e0f691c552236ae656fbc758972f1b843db80728bdf33cbdc341f56  AV-Manager-Setup.exe
